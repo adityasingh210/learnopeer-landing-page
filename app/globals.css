@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white font-sans text-ink antialiased;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #6c47f5;
+  outline-offset: 3px;
+}
+
+@layer components {
+  .btn {
+    @apply relative inline-flex min-h-12 items-center justify-center overflow-hidden rounded-2xl px-6 text-base font-bold transition duration-200 hover:-translate-y-0.5;
+  }
+  .btn-primary {
+    @apply bg-brand text-white hover:shadow-[0_10px_24px_rgba(108,71,245,0.3)];
+  }
+  .btn-primary::after {
+    content: "";
+    @apply absolute left-[-60%] top-0 h-full w-[40%] -skew-x-[20deg] bg-white/40 motion-safe:animate-shine;
+  }
+  .glass {
+    @apply border border-white/90 bg-white/80 backdrop-blur-xl;
+    box-shadow: 0 18px 40px rgba(60, 30, 160, 0.18);
+  }
+  .eyebrow {
+    @apply text-sm font-bold uppercase tracking-[0.08em] text-brand;
+  }
+  .h2 {
+    @apply mt-3 text-[clamp(2rem,4.5vw,3rem)] font-extrabold leading-[1.1] tracking-tight;
+  }
+  .gradient-text {
+    background: linear-gradient(90deg, #6c47f5, #c044f0, #ff7a59, #6c47f5);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gradient-text {
+    animation: hue 7s linear infinite;
+  }
+}
